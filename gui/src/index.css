@@ -1,0 +1,14 @@
+/*
+ * SPDX-FileCopyrightText: (C) 2022 Sean Condon
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+body {
+  margin: 0;
+  font-family: sans-serif, Roboto;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}

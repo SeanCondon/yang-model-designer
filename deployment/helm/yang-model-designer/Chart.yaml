@@ -1,0 +1,20 @@
+---
+# SPDX-FileCopyrightText: 2022-present Sean Condon
+#
+# SPDX-License-Identifier: Apache-2.0
+
+apiVersion: v2
+name: yang-model-designer
+description: Yang Model Designer
+kubeVersion: ">=1.17.0"
+type: application
+version: 0.0.5
+appVersion: v0.0.8
+keywords:
+  - roc
+  - yang
+  - model
+  - designer
+home: https://github.com/SeanCondon/yang-model-designer
+maintainers:
+  - name: Sean Condon

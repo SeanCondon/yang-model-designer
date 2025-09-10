@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: (C) 2022 Sean Condon
+# SPDX-License-Identifier: Apache-2.0
+
+api/__pycache__/
+api/routers/__pycache__/
+api/routers/utils/__pycache__/
+api/.idea
+api/roc-ymd-api.iml
+
+.idea
+
+venv
+.coverage
+
+# dependencies
+gui/.idea
+gui/node_modules
+gui/.pnp
+gui/.pnp.js
+
+# testing
+gui/coverage
+
+# production
+gui/build
+
+# misc
+.DS_Store
+gui/.DS_Store
+gui/.env.local
+gui/.env.development.local
+gui/.env.test.local
+gui/.env.production.local
+
+gui/npm-debug.log*
+gui/yarn-debug.log*
+gui/yarn-error.log*
+
+deployment/helm/yang-model-designer/test-models/*.tgz

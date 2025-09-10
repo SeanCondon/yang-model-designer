@@ -1,0 +1,12 @@
+---
+extends: default
+
+rules:
+  line-length:
+    max: 120
+
+ignore:
+  - gui/node_modules
+  - api/routers/test_utils
+  - deployment/helm/yang-model-designer/test-models
+  - deployment/helm/yang-model-designer/templates

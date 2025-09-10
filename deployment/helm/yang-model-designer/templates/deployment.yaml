@@ -1,0 +1,95 @@
+# SPDX-FileCopyrightText: 2022-present Sean Condon
+#
+# SPDX-License-Identifier: Apache-2.0
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "yang-model-designer.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "yang-model-designer.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      name: {{ template "yang-model-designer.fullname" . }}
+      app: ymd
+      type: arg
+      resource: {{ template "yang-model-designer.fullname" . }}
+      {{- include "yang-model-designer.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        name: {{ template "yang-model-designer.fullname" . }}
+        app: ymd
+        type: arg
+        resource: {{ template "yang-model-designer.fullname" . }}
+        {{- include "yang-model-designer.selectorLabels" . | nindent 8 }}
+    spec:
+    {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+      containers:
+        - name: {{ .Chart.Name }}
+          securityContext:
+            privileged: false
+          image: "{{ .Values.image.registry }}/{{ .Values.image.repository }}:{{ tpl .Values.image.tag . }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /openapi.json
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /openapi.json
+              port: http
+          volumeMounts:
+            - name: storage-volume
+              mountPath: "{{ .Values.persistentVolume.mountPath }}"
+          {{- if .Values.persistentVolume.subPath }}
+              subPath: "{{ .Values.persistentVolume.subPath }}"
+          {{- end }}
+          {{- if .Values.testmodels.enabled }}
+            - name: test-models
+              mountPath: /test-models
+          command: [ "/bin/sh","-c", "tar -xzf /test-models/test-models.tgz -C /models/ && sleep 5 && uvicorn main:app --host 0.0.0.0 {{- if .Values.rootpath }} --root-path {{.Values.rootpath}} {{end}} --port 80" ]
+          {{- else}}
+          command: [ "/bin/sh","-c", "uvicorn main:app --host 0.0.0.0 {{- if .Values.rootpath }} --root-path {{.Values.rootpath}} {{end}} --port 80" ]
+          {{- end }}
+      # Mount volumes
+      volumes:
+        {{- if .Values.testmodels.enabled }}
+        - name: test-models
+          configMap:
+            name: test-models
+            items:
+              - key: test-models.tgz
+                path: test-models.tgz
+        {{- end }}
+        - name: storage-volume
+        {{- if .Values.persistentVolume.enabled }}
+          persistentVolumeClaim:
+            claimName: {{ if .Values.persistentVolume.existingClaim }}{{ .Values.persistentVolume.existingClaim }}{{- else }}{{ template "yang-model-designer.fullname" . }}{{- end }}
+        {{- else }}
+          emptyDir: {}
+        {{- end -}}
+    {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+    {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}

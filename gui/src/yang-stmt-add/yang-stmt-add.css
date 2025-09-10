@@ -1,0 +1,16 @@
+/*
+ * SPDX-FileCopyrightText: (C) 2022 Sean Condon
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#yangStmtAddPanel {
+  padding: 20px;
+  border: 5px #00377c solid;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  background-color: white;
+  color: #262626;
+}

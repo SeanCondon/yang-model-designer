@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2020-present Open Networking Foundation <info@opennetworking.org>
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: testdevice
+version: 1.0.x
+artifactName: testdevice-1.0.x
+goPackage: github.com/onosproject/config-models/models/testdevice-1.0.x
+contactName: Open Networking Foundation
+contactUrl: https://opennetworking.org
+contactEmail: info@opennetworking.org
+licenseName: Apache-2.0
+licenseUrl: https://www.apache.org/licenses/LICENSE-2.0
+modules:
+  - name: onf-test1
+    organization: Open Networking Foundation
+    revision: 2018-02-20
+    file: onf-test1@2018-02-20.yang
+  - name: onf-test1-extra
+    organization: Open Networking Foundation
+    revision: 2021-04-01
+    file: onf-test1-extra-abc.yang

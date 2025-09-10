@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: (C) 2022 Sean Condon
+# SPDX-License-Identifier: Apache-2.0
+
+gui/.idea
+gui/.reuse
+LICENSES
+Makefile
+README.md
+venv

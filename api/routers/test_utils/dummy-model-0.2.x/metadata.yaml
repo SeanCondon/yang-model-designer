@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2022-present Sean Condon
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: dummy-model
+version: 0.2.x
+artifactName: dummy-model-2.0.x
+goPackage: github.com/SeanCondon/config-models/models/dummy-model-0.1.x
+contactName: Apache-2.0
+contactUrl: https://github.com/SeanCondon/yang-model-designer
+licenseName: Apache-2.0
+licenseUrl: https://www.apache.org/licenses/LICENSE-2.0
+modules:
+  - name: dummy-module
+    organization: Apache-2.0
+    revision: 2022-11-11

@@ -1,0 +1,75 @@
+---
+# SPDX-FileCopyrightText: 2022-present Sean Condon
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Default values for yang-model-designer.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+global:
+  image:
+    registry: ""
+    tag: ""
+
+replicaCount: 1
+
+image:
+  registry: "z420.coosane.org:5000"
+  repository: "seancondon/yang-model-designer"
+  tag: '{{ .Chart.AppVersion }}'
+  pullPolicy: IfNotPresent
+  pullSecrets: []
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: "yang-model-designer"
+
+testmodels:
+  # Enable/disable mounting the test-models configmap and copying into /models
+  enabled: true
+
+# Set root path when deploying behind a nginx proxy -
+# see [example](../nginx/README.md)
+rootpath:
+
+persistentVolume:
+  # Set access modes for the volume
+  accessModes:
+    - "ReadWriteOnce"
+  # Mount PVC in the VMD pod
+  enabled: false
+  # Specify an existing PVC to mount instead of creating one
+  existingClaim: ""
+  # Mount the PVC onto this path inside the VMD pod
+  mountPath: "/models"
+  # Specify selector for PVC
+  selector: ""
+  # Specify volume size
+  size: "1Gi"
+  # Specify storage class to use, empty for default
+  storageClass: ""
+  # Specify a subpath inside the PVC to mount
+  subPath: ""
+  # Bind an existing volume to the PVC
+  volumeName: ""
+
+resources: {}
+
+service:
+  ## Service name is user-configurable for maximum
+  ## service discovery flexibility.
+  name: yang-model-designer
+  port: 80
+  type: NodePort
+  nodePort: 31190
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+podSecurityContext:
+  seccompProfile:
+    type: "Unconfined"

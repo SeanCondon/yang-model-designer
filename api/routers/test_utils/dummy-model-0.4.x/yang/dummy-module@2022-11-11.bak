@@ -1,0 +1,13 @@
+// SPDX-FileCopyrightText: 2022-present Sean Condon
+//
+// SPDX-License-Identifier: Apache-2.0
+
+module dummy-module {
+  namespace "http://yang-model-designer/test/dummy-module";
+  prefix dm;
+
+  revision 2022-11-11 {
+    description
+      "Test case";
+  }
+}

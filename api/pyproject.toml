@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2022-present Sean Condon
+# SPDX-License-Identifier: Apache-2.0
+
+[tool.poetry]
+name = "yang-model-designer"
+version = "0.2.0"
+description = "API backend for ROC Yang Model Designer"
+authors = ["Sean Condon"]
+license = "Apache-2.0"
+packages = [
+    { include = "main.py" },
+    { include = "routers" },
+]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = "~0.116.0"
+anyio = "~4.9.0"
+starlette = ">=0.40.0,<0.47.0"
+
+pydantic = "~2.11.7"
+uvicorn = "~0.23.2"
+pyang = "~2.7.1"
+aiofiles = ">=0.8.0"
+h11 = "~0.16.0"
+tomli = "~2.0.0"
+pyyaml = "~6.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.2.0"
+httpx = "~0.26.0"
+pyflakes = "~2.4.0"
+python-debian = "==0.1.44"
+reuse = "~1.0.0"
+coverage = ">=7.0.0"
+
+[build-system]
+requires = ["poetry-core>=1.0.0", "setuptools>=62.0.0"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,43 @@
+---
+# SPDX-FileCopyrightText: 2022-present Sean Condon
+#
+# SPDX-License-Identifier: Apache-2.0
+
+## @section Global parameters
+## Global Docker image parameters
+## Please, note that this will override the image parameters,
+## including dependencies, configured to use the global value
+## Current available global Docker image parameters:
+## imageRegistry, imagePullSecrets, and
+## storageClass
+
+## @param global.imageRegistry Global Docker image registry
+## @param global.imagePullSecrets Global Docker registry secret names as an array
+##
+global:
+  imageRegistry: ""
+  ## E.g.
+  ## imagePullSecrets:
+  ##   - myRegistryKeySecretName
+  ##
+  imagePullSecrets: []
+
+service:
+  type: NodePort
+  nodePorts:
+    http: 31180
+
+## @param serverBlock Custom server block to be added to NGINX configuration
+serverBlock: |-
+  server {
+    listen 0.0.0.0:8080;
+    location /ymd/ {
+        proxy_pass http://yang-model-designer/;
+        proxy_http_version 1.1;
+        proxy_redirect off;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-NginX-Proxy true;
+    }
+   }

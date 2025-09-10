@@ -1,0 +1,18 @@
+version = 1
+
+[[annotations]]
+path = [
+    "REUSE.toml",
+    "**.json",
+    "**.png",
+    "**.jpg",
+    "**.ico",
+    "gui/public/robots.txt",
+    "api/poetry.lock",
+    "gui/src/pyang/pyangComponents.ts",
+    "gui/src/pyang/pyangSchemas.ts",
+    "deployment/helm/yang-model-designer/Makefile"
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2025 Sean Condon"
+SPDX-License-Identifier = "Apache-2.0"
